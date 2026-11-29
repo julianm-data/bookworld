@@ -16,7 +16,7 @@ def health():
 @app.route("/sales-by-country")
 def sales_by_country():
     user_key = request.headers.get("X-API-Key")
-    if user_key != API_KEY: 
+    if API_KEY is None or user_key != API_KEY: 
         return jsonify({"error": "cle API invalide"}), 401
     conn = sqlite3.connect("bookworld_final.db")
     df = pd.read_sql("SELECT * FROM sales_by_country", conn)
@@ -26,7 +26,7 @@ def sales_by_country():
 @app.route("/sales-by-country/<country_code>")
 def sales_one_country(country_code):
     user_key = request.headers.get("X-API-Key")
-    if user_key != API_KEY:
+    if API_KEY is None or user_key != API_KEY:
         return jsonify({"error": "cle API invalide"}), 401
     conn = sqlite3.connect("bookworld_final.db")
     country_code = country_code.upper()
